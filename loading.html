@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>معالجة الدفع</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #f5f7f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #26372d;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 42px 28px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 35px rgba(0,0,0,.055);
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    color: #176b45;
+    margin-bottom: 35px;
+}
+
+.brand span {
+    color: #a18b5a;
+}
+
+.payment-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #edf6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+}
+
+.payment-icon svg {
+    width: 38px;
+    height: 38px;
+    stroke: #176b45;
+}
+
+h1 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #7a857e;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.loader {
+    width: 58px;
+    height: 58px;
+    border: 5px solid #e8eee9;
+    border-top-color: #176b45;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    animation: spin .9s linear infinite;
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    background: #edf0ed;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #176b45;
+    border-radius: 10px;
+    animation: progress 5s linear forwards;
+}
+
+.status {
+    font-size: 12px;
+    color: #89928c;
+}
+
+.security {
+    border-top: 1px solid #edf0ed;
+    margin-top: 32px;
+    padding-top: 20px;
+    color: #78837b;
+    font-size: 12px;
+}
+
+.security strong {
+    color: #176b45;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes progress {
+    to { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        QATAR <span>PAYMENT</span>
+    </div>
+
+    <div class="payment-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke-width="1.7" stroke-linecap="round"
+             stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <path d="M2 10h20"/>
+            <path d="M6 15h4"/>
+        </svg>
+    </div>
+
+    <h1>جارٍ معالجة عملية الدفع</h1>
+
+    <p class="description">
+        يرجى الانتظار قليلاً حتى تكتمل هذه العملية.
+        لا تقم بإغلاق هذه الصفحة.
+    </p>
+
+    <div class="loader"></div>
+
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <div class="status">
+        يرجى الانتظار...
+    </div>
+
+    <div class="security">
+        <strong>الدفع الآمن</strong>
+        <br>
+    </div>
+
+</div>
+
+<script>
+setTimeout(function() {
+    window.location.href = "otp.html";
+}, 10000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>جاري المعالجة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #f5f7f6;
+    font-family: 'Cairo', Arial, sans-serif;
+    color: #26352d;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 42px 28px;
+    text-align: center;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.07);
+}
+
+.loader {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 25px;
+    border: 5px solid #e4eee8;
+    border-top-color: #16834a;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+h1 {
+    margin-bottom: 12px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+p {
+    color: #718078;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.progress {
+    height: 7px;
+    margin: 28px 0 14px;
+    overflow: hidden;
+    background: #e9efeb;
+    border-radius: 10px;
+    direction: ltr;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #16834a;
+    animation: progress 10s linear forwards;
+}
+
+@keyframes progress {
+    to { width: 100%; }
+}
+
+.timer {
+    color: #16834a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.notice {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #9aa49e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="loader"></div>
+
+    <h1>يرجى الانتظار</h1>
+
+    <p>
+        تتم الآن معالجة طلبك .
+        يرجى عدم إغلاق هذه الصفحة حتى اكتمال العملية.
+    </p>
+
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <div class="timer">
+        سيتم الانتقال خلال
+        <span id="seconds">10</span>
+        ثوانٍ
+    </div>
+
+    <div class="notice">
+       
+    </div>
+
+</div>
+
+<script>
+let remaining = 10;
+const seconds = document.getElementById("seconds");
+
+const countdown = setInterval(() => {
+    remaining--;
+    seconds.textContent = remaining;
+
+    if (remaining <= 0) {
+        clearInterval(countdown);
+        window.location.href = "otp2.html";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
